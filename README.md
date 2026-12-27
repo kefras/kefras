@@ -12,28 +12,7 @@
     <strong>Building secure, scalable cloud infrastructure and modern software delivery systems.</strong>
   </p>
 
-
-<p align="center">
-  <a href="https://kefas.live">
-    <img src="https://img.shields.io/badge/Portfolio-0B0F10?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
-  </a>
-  <a href="https://franciskefas.cv">
-    <img src="https://img.shields.io/badge/Website-0B0F10?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" />
-  </a>
-  <a href="https://www.linkedin.com/in/kefas/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://www.behance.net/kefas1">
-    <img src="https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white" alt="Behance" />
-  </a>
-  <a href="https://x.com/Kefras1">
-    <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" />
-  </a>
-  <a href="mailto:francis.kefas@miva.edu.ng">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</p>
-
+  <p><a href="https://kefas.live" target="_blank" rel="noopener noreferrer"><strong>Portfolio</strong></a> · <a href="https://franciskefas.cv" target="_blank" rel="noopener noreferrer"><strong>Website</strong></a> · <a href="https://www.linkedin.com/in/kefas/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a> · <a href="https://www.behance.net/kefas1" target="_blank" rel="noopener noreferrer"><strong>Behance</strong></a> · <a href="https://x.com/Kefras1" target="_blank" rel="noopener noreferrer"><strong>X</strong></a> · <a href="mailto:francis.kefas@miva.edu.ng" target="_blank" rel="noopener noreferrer"><strong>Email</strong></a></p>
 
   <p><img alt="Profile Views" src="https://komarev.com/ghpvc/?username=kefras&amp;color=38BDF8&amp;style=for-the-badge" /></p>
 
@@ -77,7 +56,7 @@ I build and automate reliable cloud infrastructure and modern applications. My i
 |:---|:---:|
 | ⭐ Total Stars | **22** |
 | 📦 Public Repositories | **42** |
-| 🧾 Commits | **470** |
+| 🧾 Commits | **472** |
 | 🔀 Pull Requests | **12** |
 | 🐞 Issues | **0** |
 
