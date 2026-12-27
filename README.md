@@ -1,64 +1,70 @@
-<!-- AUTO-GENERATED: Run `node scripts/generate-readme.js` -->
+<!-- AUTO-GENERATED: Run node scripts/generate-readme.js -->
+
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:38BDF8,100:0a0f1e&height=220&section=header&text=Kefas%20Etiku%20Francis&fontSize=52&fontColor=ffffff&animation=fadeIn" />
 
-  <h1>Hi there, I'm Kefas 👋</h1>
-  <h3>☁️ Cloud & DevOps Engineer | Computer Science Student</h3>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:38BDF8,100:0a0f1e&height=220&section=header&text=Kefas%20Etiku%20Francis&fontSize=52&fontColor=ffffff&animation=fadeIn" alt="Kefas Etiku Francis profile banner" />
 
+  <h1>Hi there, I&#39;m Kefas 👋</h1>
 
-<p align="center">
-  <a href="https://kefas.live">Portfolio</a> ·
-  <a href="https://www.linkedin.com/in/kefas/">LinkedIn</a> ·
-  <a href="https://www.behance.net/kefas1">Behance</a> ·
-  <a href="https://x.com/Kefras1">X</a> ·
-  <a href="mailto:francis.kefas@miva.edu.ng">Email</a>
-</p>
-
+  <h3>☁️ Cloud &amp; DevOps Engineer | Computer Science Student</h3>
 
   <p>
-    <img alt="Profile Views" src="https://komarev.com/ghpvc/?username=kefras&color=38BDF8&style=for-the-badge" />
+    <strong>Building secure, scalable cloud infrastructure and modern software delivery systems.</strong>
   </p>
+
+  <p><a href="https://kefas.live" target="_blank" rel="noopener noreferrer"><strong>Portfolio</strong></a> · <a href="https://franciskefas.cv" target="_blank" rel="noopener noreferrer"><strong>Website</strong></a> · <a href="https://www.linkedin.com/in/kefas/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a> · <a href="https://www.behance.net/kefas1" target="_blank" rel="noopener noreferrer"><strong>Behance</strong></a> · <a href="https://x.com/Kefras1" target="_blank" rel="noopener noreferrer"><strong>X</strong></a> · <a href="mailto:francis.kefas@miva.edu.ng" target="_blank" rel="noopener noreferrer"><strong>Email</strong></a></p>
+
+  <p><img alt="Profile Views" src="https://komarev.com/ghpvc/?username=kefras&amp;color=38BDF8&amp;style=for-the-badge" /></p>
+
 </div>
 
 ---
 
-## About
+## 👨‍💻 About Me
+
+I build and automate reliable cloud infrastructure and modern applications. My interests include cloud architecture, Infrastructure as Code, container orchestration, CI/CD, and making software delivery more secure and repeatable.
 
 - 🌍 **Location:** Abuja, Nigeria 🇳🇬
 - 🎓 **Education:** BSc Computer Science @ Miva Open University (Class of 2027)
 - 🔭 **Currently:** Building cloud and DevOps projects with AWS, Docker, Linux, and GitHub Actions
 - 📚 **Learning:** Kubernetes, Terraform, cloud security, and infrastructure automation
 
-I build and automate reliable cloud infrastructure and modern applications. My interests include cloud architecture, Infrastructure as Code, container orchestration, CI/CD, and making software delivery more secure and repeatable.
+---
+
+## ☁️ Cloud & DevOps Focus
+
+| Area | Technologies |
+|---|---|
+| Cloud Platforms | AWS, Google Cloud |
+| Infrastructure as Code | Terraform |
+| Containers | Docker |
+| Orchestration | Kubernetes |
+| CI/CD | GitHub Actions |
+| Operating Systems | Linux |
+| Programming | Python, JavaScript |
+| Web Development | React, HTML, CSS |
+| Databases | PostgreSQL |
+| Version Control | Git, GitHub |
 
 ---
 
-## 📈 GitHub Stats
+## 📊 GitHub Statistics
 
-<table>
-  <tr>
-    <td>
-      <img width="100%" src="https://github-readme-stats.vercel.app/api?username=kefras&show_icons=true&theme=github_dark&hide_border=true&count_private=true&include_all_commits=true&bg_color=0d1117&title_color=38BDF8&icon_color=38BDF8&text_color=E6EDF3" />
-    </td>
-    <td>
-      <img width="100%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kefras&layout=compact&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=38BDF8&text_color=E6EDF3" />
-    </td>
-  </tr>
-</table>
+<div align="center">
 
-<table>
-  <tr>
-    <td>⭐ <b>Total Stars</b><br/>22</td>
-    <td>🧾 <b>Total Commits</b><br/>463</td>
-    <td>🔀 <b>Total PRs</b><br/>12</td>
-    <td>🐞 <b>Total Issues</b><br/>0</td>
-    <td>📦 <b>Public Repos</b><br/>42</td>
-  </tr>
-</table>
+| Metric | Value |
+|:---|:---:|
+| ⭐ Total Stars | **22** |
+| 📦 Public Repositories | **42** |
+| 🧾 Commits | **469** |
+| 🔀 Pull Requests | **12** |
+| 🐞 Issues | **0** |
+
+</div>
 
 ---
 
-## 💻 Most Used Languages (Public Repositories)
+## 💻 Most Used Languages
 
 | Language | Usage | Share |
 |---|---|---|
@@ -73,45 +79,40 @@ I build and automate reliable cloud infrastructure and modern applications. My i
 
 ---
 
-## 🧰 Technology Stack
+## 🛠️ Technology Stack
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=aws,gcp,linux,docker,kubernetes,terraform,githubactions,git,python,js,react,postgres,nginx,vscode&theme=dark" />
-</p>
+<div align="center">
 
----
+  <img src="https://skillicons.dev/icons?i=aws,gcp,linux,docker,kubernetes,terraform,githubactions,git,python,js,react,postgres,nginx,vscode&theme=dark" alt="Technology stack" />
 
-## 🏆 Achievements
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=kefras&theme=onestar&row=1&column=7&margin-w=8&margin-h=8&no-frame=true&title_color=38BDF8" />
-</p>
+</div>
 
 ---
 
-## 📊 Contribution Graph
+## 🏆 GitHub Achievements
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=kefras&bg_color=0d1117&color=38BDF8&line=38BDF8&point=ffffff&area=true&hide_border=true" alt="Contribution Graph" />
-</p>
+<div align="center">
 
----
+  <img src="https://github-profile-trophy.vercel.app/?username=kefras&theme=onestar&row=1&column=7&margin-w=8&margin-h=8&no-frame=true&title_color=38BDF8" alt="GitHub achievements" />
 
-## ⚙️ Customization
-
-- Update profile content, tech stack, badges, and social links in `profile.config.json`
-- Regenerate locally with `node scripts/generate-readme.js`
-- Workflow `.github/workflows/update-profile-readme.yml` updates this README daily and on push to `main`/`master`
+</div>
 
 ---
 
-## 🌐 Social Links
+## 📈 Contribution Activity
 
-<p align="center">
-  <a href="https://kefas.live" target="_blank"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=google-chrome&logoColor=00eaff" /></a>
-    <a href="https://franciskefas.cv" target="_blank"><img alt="Website" src="https://img.shields.io/badge/Website-0d1117?style=for-the-badge&logo=globe&logoColor=00eaff" /></a>
-    <a href="https://www.linkedin.com/in/kefas/" target="_blank"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=00eaff" /></a>
-    <a href="https://www.behance.net/kefas1" target="_blank"><img alt="Behance" src="https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=00eaff" /></a>
-    <a href="https://x.com/Kefras1" target="_blank"><img alt="X" src="https://img.shields.io/badge/X-111111?style=for-the-badge&logo=x&logoColor=00eaff" /></a>
-    <a href="mailto:francis.kefas@miva.edu.ng" target="_blank"><img alt="Email" src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=00eaff" /></a>
-</p>
+<div align="center">
+
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=kefras&bg_color=0d1117&color=38BDF8&line=38BDF8&point=ffffff&area=true&hide_border=true" alt="GitHub contribution graph" />
+
+</div>
+
+---
+
+<div align="center">
+
+  **Building. Learning. Automating. Improving.**
+
+  <sub>Thanks for visiting my GitHub profile!</sub>
+
+</div>
