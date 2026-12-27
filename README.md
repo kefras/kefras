@@ -12,11 +12,9 @@
     <strong>Building secure, scalable cloud infrastructure and modern software delivery systems.</strong>
   </p>
 
-  <p>
-    <a href="https://kefas.live" target="_blank" rel="noopener noreferrer"><strong>Portfolio</strong></a> · <a href="https://franciskefas.cv" target="_blank" rel="noopener  <a href="https://www.linkedin.com/in/kefas/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a> · <a href="https://x.com/Kefras1" target="_blank" rel="noopener noreferrer"><strong>X</strong></a> · <a href="mailto:francis.kefas@miva.edu.ng" target="_blank" rel="noopener noreferrer"><strong>Email</strong></a></p>
+  <p><a href="https://kefas.live" target="_blank" rel="noopener noreferrer"><strong>Portfolio</strong></a> · <a href="https://franciskefas.cv" target="_blank" rel="noopener noreferrer"><strong>Website</strong></a> · <a href="https://www.linkedin.com/in/kefas/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a> · <a href="https://www.behance.net/kefas1" target="_blank" rel="noopener noreferrer"><strong>Behance</strong></a> · <a href="https://x.com/Kefras1" target="_blank" rel="noopener noreferrer"><strong>X</strong></a> · <a href="mailto:francis.kefas@miva.edu.ng" target="_blank" rel="noopener noreferrer"><strong>Email</strong></a></p>
 
-  <p><img alt="Profile Views" src="https://komarev.com/ghpvc/?username=kefras&amp;color=38BDF8&amp;style=for-the-badge" />
-  </p>
+  <p><img alt="Profile Views" src="https://komarev.com/ghpvc/?username=kefras&amp;color=38BDF8&amp;style=for-the-badge" /></p>
 
 </div>
 
@@ -58,7 +56,7 @@ I build and automate reliable cloud infrastructure and modern applications. My i
 |:---|:---:|
 | ⭐ Total Stars | **22** |
 | 📦 Public Repositories | **42** |
-| 🧾 Commits | **469** |
+| 🧾 Commits | **470** |
 | 🔀 Pull Requests | **12** |
 | 🐞 Issues | **0** |
 
