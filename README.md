@@ -5,13 +5,15 @@
   <h1>Hi there, I'm Kefas 👋</h1>
   <h3>☁️ Cloud & DevOps Engineer | Computer Science Student</h3>
 
-  <p>
-    <a href="https://kefas.live" target="_blank"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=google-chrome&logoColor=00eaff" /></a>
-    <a href="https://www.linkedin.com/in/kefas/" target="_blank"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=00eaff" /></a>
-    <a href="https://www.behance.net/kefas1" target="_blank"><img alt="Behance" src="https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=00eaff" /></a>
-    <a href="https://x.com/Kefras1" target="_blank"><img alt="X" src="https://img.shields.io/badge/X-111111?style=for-the-badge&logo=x&logoColor=00eaff" /></a>
-    <a href="mailto:francis.kefas@miva.edu.ng" target="_blank"><img alt="Email" src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=00eaff" /></a>
-  </p>
+
+<p align="center">
+  <a href="https://kefas.live">Portfolio</a> ·
+  <a href="https://www.linkedin.com/in/kefas/">LinkedIn</a> ·
+  <a href="https://www.behance.net/kefas1">Behance</a> ·
+  <a href="https://x.com/Kefras1">X</a> ·
+  <a href="mailto:francis.kefas@miva.edu.ng">Email</a>
+</p>
+
 
   <p>
     <img alt="Profile Views" src="https://komarev.com/ghpvc/?username=kefras&color=38BDF8&style=for-the-badge" />
