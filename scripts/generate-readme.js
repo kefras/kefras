@@ -1,20 +1,28 @@
 #!/usr/bin/env node
+'use strict';
 
-const fs = require('fs/promises');
-const path = require('path');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 
 const rootDir = path.resolve(__dirname, '..');
 const configPath = path.join(rootDir, 'profile.config.json');
 const readmePath = path.join(rootDir, 'README.md');
 const githubApi = 'https://api.github.com';
+const LANGUAGE_CONCURRENCY = 5;
 
 // --------------------------------------------------
 // CONFIGURATION
 // --------------------------------------------------
 
 async function loadConfig() {
-  const data = await fs.readFile(configPath, 'utf8');
-  return JSON.parse(data);
+  const raw = await fs.readFile(configPath, 'utf8');
+  const config = JSON.parse(raw);
+
+  if (!config.username) {
+    throw new Error('GitHub username is missing from profile.config.json');
+  }
+
+  return config;
 }
 
 // --------------------------------------------------
@@ -25,19 +33,18 @@ function getHeaders(token, extra = {}) {
   const headers = {
     'User-Agent': 'profile-readme-generator',
     Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
     ...extra
   };
 
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-
+  if (token) headers.Authorization = `Bearer ${token}`;
   return headers;
 }
 
 async function requestJson(url, token, extraHeaders = {}) {
   const response = await fetch(url, {
-    headers: getHeaders(token, extraHeaders)
+    headers: getHeaders(token, extraHeaders),
+    signal: AbortSignal.timeout(15000)
   });
 
   if (!response.ok) {
@@ -70,16 +77,37 @@ async function paginate(endpoint, token) {
       token
     );
 
-    if (!Array.isArray(data) || data.length === 0) {
-      break;
-    }
+    if (!Array.isArray(data) || data.length === 0) break;
 
     results.push(...data);
 
     if (data.length < 100) break;
-
-    page++;
+    page += 1;
   }
+
+  return results;
+}
+
+async function mapWithConcurrency(items, concurrency, mapper) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (true) {
+      const index = nextIndex;
+      nextIndex += 1;
+
+      if (index >= items.length) return;
+
+      results[index] = await mapper(items[index], index);
+    }
+  }
+
+  const workerCount = Math.min(concurrency, items.length);
+
+  await Promise.all(
+    Array.from({ length: workerCount }, () => worker())
+  );
 
   return results;
 }
@@ -91,35 +119,28 @@ async function paginate(endpoint, token) {
 async function getStats(config) {
   const token = process.env.GITHUB_TOKEN;
   const username = process.env.GITHUB_USERNAME || config.username;
-
-  if (!username) {
-    throw new Error('GitHub username is missing from profile.config.json');
-  }
-
   const excludeForks = Boolean(config.settings?.excludeForks);
 
   const [repos, pullRequests, issues, commits] = await Promise.all([
     paginate(
-      `/users/${username}/repos?type=owner&sort=updated`,
+      `/users/${encodeURIComponent(username)}/repos?type=owner&sort=updated`,
       token
     ),
 
     safeRequestJson(
-      `${githubApi}/search/issues?q=author:${username}+type:pr+is:public&per_page=1`,
+      `${githubApi}/search/issues?q=author:${encodeURIComponent(username)}+type:pr+is:public&per_page=1`,
       token
     ),
 
     safeRequestJson(
-      `${githubApi}/search/issues?q=author:${username}+type:issue+is:public&per_page=1`,
+      `${githubApi}/search/issues?q=author:${encodeURIComponent(username)}+type:issue+is:public&per_page=1`,
       token
     ),
 
     safeRequestJson(
-      `${githubApi}/search/commits?q=author:${username}&per_page=1`,
+      `${githubApi}/search/commits?q=author:${encodeURIComponent(username)}&per_page=1`,
       token,
-      {
-        Accept: 'application/vnd.github+json'
-      }
+      { Accept: 'application/vnd.github+json' }
     )
   ]);
 
@@ -128,25 +149,28 @@ async function getStats(config) {
   );
 
   const totalStars = ownedRepos.reduce(
-    (sum, repo) => sum + repo.stargazers_count,
+    (sum, repo) => sum + (Number(repo.stargazers_count) || 0),
     0
+  );
+
+  const languageMaps = await mapWithConcurrency(
+    ownedRepos,
+    LANGUAGE_CONCURRENCY,
+    repo => safeRequestJson(repo.languages_url, token)
   );
 
   const languageTotals = {};
 
-  for (const repo of ownedRepos) {
-    const languages = await safeRequestJson(
-      repo.languages_url,
-      token
-    );
-
-    if (!languages || typeof languages !== 'object') {
-      continue;
-    }
+  for (const languages of languageMaps) {
+    if (
+      !languages ||
+      typeof languages !== 'object' ||
+      Array.isArray(languages)
+    ) continue;
 
     for (const [language, bytes] of Object.entries(languages)) {
       languageTotals[language] =
-        (languageTotals[language] || 0) + bytes;
+        (languageTotals[language] || 0) + Number(bytes || 0);
     }
   }
 
@@ -189,8 +213,14 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function escapeMarkdownTable(value) {
+  return String(value ?? '')
+    .replace(/\|/g, '\\|')
+    .replace(/[\r\n]+/g, ' ');
+}
+
 function progressBar(percent) {
-  const width = 20;
+  const width = 18;
 
   const filled = Math.max(
     0,
@@ -200,17 +230,42 @@ function progressBar(percent) {
   return `${'█'.repeat(filled)}${'░'.repeat(width - filled)}`;
 }
 
+const SIMPLE_ICON_ALIASES = {
+  'google-chrome': 'googlechrome',
+  globe: 'googlechrome',
+  x: 'x',
+  gmail: 'gmail',
+  behance: 'behance',
+  linkedin: 'linkedin'
+};
+
 function socialBadge(link) {
-  const label = escapeHtml(link.label || 'Link');
-  const url = escapeHtml(link.url || '#');
+  const label = String(link.label || 'Link');
+  const url = String(link.url || '#');
+  const configuredIcon = String(link.icon || 'github').toLowerCase();
 
-  const badgeLabel = encodeURIComponent(link.label || 'Link');
-  const icon = encodeURIComponent(link.icon || 'github');
+  const icon = SIMPLE_ICON_ALIASES[configuredIcon] || configuredIcon;
 
-  const color = String(link.color || '0B0F10')
+  const safeColor = String(link.color || '0B0F10')
     .replace(/[^a-zA-Z0-9]/g, '');
 
-  return `<a href="${url}" target="_blank" rel="noopener noreferrer"><img alt="${label}" src="https://img.shields.io/badge/${badgeLabel}-${color}?style=for-the-badge&logo=${icon}&logoColor=white" /></a>`;
+  const badgePath =
+    `${encodeURIComponent(label)}-${safeColor}`;
+
+  const badgeUrl =
+    `https://img.shields.io/badge/${badgePath}?style=for-the-badge&logo=${encodeURIComponent(icon)}&logoColor=white`;
+
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><img src="${badgeUrl}" alt="${escapeHtml(label)}" height="28" /></a>`;
+}
+
+function renderLanguageRows(languages) {
+  if (!languages.length) {
+    return '| Not available | No language data returned | 0.0% |';
+  }
+
+  return languages.map(language =>
+    `| ${escapeMarkdownTable(language.name)} | \`${progressBar(language.percent)}\` | ${language.percent.toFixed(1)}% |`
+  ).join('\n');
 }
 
 // --------------------------------------------------
@@ -221,41 +276,54 @@ function getFeaturedProjects() {
   return [
     {
       name: 'Cloud Architect Portfolio',
-      stack: 'AWS · S3 · CloudFront · Route 53 · ACM',
-      description:
-        'Cloud-hosted portfolio demonstrating infrastructure deployment, DNS configuration, HTTPS and secure content delivery.'
+      url: 'https://github.com/kefras/Cloud-Architect-Portfolio',
+      visibility: 'Public',
+      stack: 'AWS · S3 · CloudFront · Route 53 · ACM · Lambda · SES',
+      description: 'A static engineering portfolio delivered through CloudFront from a private S3 origin, with Route 53 DNS, ACM HTTPS, and a serverless contact workflow using API Gateway, Lambda and SES.'
     },
     {
-      name: 'SIWES Cloud Infrastructure',
-      stack: 'Terraform · AWS VPC · ECS Fargate · ALB · RDS',
-      description:
-        'Cloud infrastructure project covering networking, managed databases and containerised application deployment.'
+      name: 'NaijaEduConnect',
+      url: 'https://github.com/kefras/NaijaEduConnect',
+      visibility: 'Private repository',
+      stack: 'React · Node.js · PostgreSQL · Cognito · S3 · Terraform · Docker',
+      description: 'An education and tutoring platform in active development, with learner and tutor workflows, role-based access, booking management, private learning-resource uploads and an AWS ECS Fargate deployment target.'
     },
     {
-      name: 'AWS Observability & Security',
-      stack: 'AWS · CloudWatch · KMS · SNS · Secrets Manager',
-      description:
-        'Practical exploration of cloud monitoring, encryption, alerting and secrets management.'
+      name: 'RouteNG',
+      url: 'https://github.com/kefras/RouteNG',
+      visibility: 'Public',
+      stack: 'Node.js · Express 5 · PostgreSQL 17 · Docker',
+      description: 'A Nigerian full-stack carpooling MVP with ride discovery, driver and passenger workflows, booking controls, transactional seat inventory, integration tests and optional Paystack payment flows.'
     },
     {
-      name: 'Kubernetes Application Deployment',
-      stack: 'Kubernetes · Docker · Linux',
-      description:
-        'Hands-on container orchestration and application deployment using Kubernetes.'
+      name: 'Kubernetes Scalable App',
+      url: 'https://github.com/kefras/kubernetes-scalable-app',
+      visibility: 'Public',
+      stack: 'Kubernetes · Minikube · K3s · Docker',
+      description: 'A declarative Kubernetes deployment blueprint using replicated workloads, self-healing deployments, service-based traffic exposure and resource requests and limits.'
     },
     {
-      name: 'Dockerised Application Deployment',
-      stack: 'Docker · Linux · CI/CD',
-      description:
-        'Containerisation workflows focused on consistent application environments and deployment.'
-    },
-    {
-      name: 'RouteNG — Carpooling Application',
-      stack: 'JavaScript · Node.js · PostgreSQL',
-      description:
-        'A transportation platform concept designed to connect commuters through carpooling.'
+      name: 'Dockerised App Deployment',
+      url: 'https://github.com/kefras/dockerized-app-deploy-v2',
+      visibility: 'Public',
+      stack: 'Docker · Nginx Alpine · AWS EC2 · Ubuntu',
+      description: 'A deployment exercise that containerises a static website with Nginx Alpine and runs it on an Ubuntu-based AWS EC2 host, including practical port-conflict troubleshooting.'
     }
   ];
+}
+
+function renderProjectRows(projects) {
+  return projects.map(project => {
+    const title =
+      `[${escapeMarkdownTable(project.name)}](${project.url})`;
+
+    const visibility =
+      project.visibility === 'Private repository'
+        ? ' · 🔒 Private'
+        : '';
+
+    return `| **${title}**${visibility} | ${escapeMarkdownTable(project.stack)} | ${escapeMarkdownTable(project.description)} |`;
+  }).join('\n');
 }
 
 // --------------------------------------------------
@@ -265,58 +333,50 @@ function getFeaturedProjects() {
 function renderReadme(config, stats) {
   const theme = config.theme || {};
 
-  const accent = theme.accent || '38BDF8';
+  const accent = String(theme.accent || '38BDF8')
+    .replace(/[^a-zA-Z0-9]/g, '');
+
+  const greeting = escapeHtml(
+    config.greeting || "Hi, I'm Kefas"
+  );
+
+  const role = escapeHtml(
+    config.role || 'Cloud & DevOps Engineer | Computer Science Student'
+  );
 
   const social = (config.socialLinks || [])
     .map(socialBadge)
-    .join('\n    ');
+    .join('\n');
 
   const customBadges = (config.customBadges || [])
-    .map(badge =>
-      `<img alt="${escapeHtml(badge.label)}" src="${escapeHtml(badge.url)}" />`
-    )
-    .join('\n    ');
+    .map(badge => {
+      const label = escapeHtml(badge.label || 'Profile badge');
+      const url = escapeHtml(badge.url || '');
 
-  const languageRows = stats.topLanguages
-    .map(lang =>
-      `| ${escapeHtml(lang.name)} | ${progressBar(lang.percent)} | ${lang.percent.toFixed(1)}% |`
-    )
+      return `<img src="${url}" alt="${label}" height="28" />`;
+    })
     .join('\n');
 
   const techIcons = (config.techStack || []).join(',');
+  const projectRows = renderProjectRows(getFeaturedProjects());
+  const languageRows = renderLanguageRows(stats.topLanguages);
 
-  const projects = getFeaturedProjects();
+  const profileUrl =
+    `https://github.com/${encodeURIComponent(stats.username)}`;
 
-  const projectRows = projects
-    .map((project, index) =>
-      `| **${String(index + 1).padStart(2, '0')}. ${project.name}** | ${project.stack} | ${project.description} |`
-    )
-    .join('\n');
-
-  return `<!-- AUTO-GENERATED: Run node scripts/generate-readme.js -->
+  return `<!-- AUTO-GENERATED FILE: Edit scripts/generate-readme.js and profile.config.json, not this file. -->
 
 <div align="center">
 
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F10,50:123B50,100:${accent}&height=230&section=header&text=${encodeURIComponent(config.name)}&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Cloud%20%26%20DevOps%20Engineering%20%7C%20Building%20Reliable%20Systems&descSize=13&descAlignY=58&animation=fadeIn" width="100%" alt="${escapeHtml(config.name)} profile banner" />
+# ${greeting} 👋
 
-  <h1>${escapeHtml(config.greeting)}</h1>
+### ${role}
 
-  <p>
-    <strong>${escapeHtml(config.role)}</strong>
-  </p>
+**Designing, automating and deploying reliable cloud infrastructure and modern software solutions.**
 
-  <p>
-    Designing, automating and deploying reliable cloud infrastructure<br/>
-    and modern software solutions.
-  </p>
+${social}
 
-  <p>
-    ${social}
-  </p>
-
-  <p>
-    ${customBadges}
-  </p>
+${customBadges}
 
 </div>
 
@@ -324,94 +384,67 @@ function renderReadme(config, stats) {
 
 ## 👨‍💻 About Me
 
-${escapeHtml(config.bio)}
+${escapeHtml(config.bio || 'I build reliable cloud infrastructure and modern software solutions.')}
 
 - 🌍 **Location:** ${escapeHtml(config.about?.location || 'Abuja, Nigeria')}
 - 🎓 **Education:** ${escapeHtml(config.about?.education || 'BSc Computer Science')}
-- ☁️ **Engineering Focus:** Cloud infrastructure, DevOps and automation
+- ☁️ **Focus:** AWS, cloud architecture, Infrastructure as Code, containers and CI/CD
 - 🔭 **Currently:** ${escapeHtml(config.about?.currently || 'Building cloud and DevOps projects')}
 - 📚 **Learning:** ${escapeHtml(config.about?.learning || 'Kubernetes, Terraform and cloud security')}
-- 🤝 **Open to:** Cloud/DevOps internships, engineering opportunities and collaboration
+- 🤝 **Open to:** Cloud/DevOps internships, junior engineering roles and practical collaborations
 
----
+## 🧭 Engineering Focus
 
-## ☁️ Technical Expertise
-
-| Domain | Technologies |
+| Area | Tools and technologies |
 |---|---|
-| Cloud Platforms | AWS, Google Cloud |
-| Cloud Networking | VPC, DNS, Load Balancing |
+| Cloud platforms | AWS · Google Cloud |
+| Cloud infrastructure | VPC · EC2 · S3 · RDS · ECS · CloudFront · Route 53 |
 | Infrastructure as Code | Terraform |
-| Containers & Orchestration | Docker, Kubernetes |
-| CI/CD & Automation | GitHub Actions |
-| Cloud Services | EC2, S3, RDS, ECS, CloudFront |
-| Operating Systems | Linux |
-| Programming | Python, JavaScript, TypeScript |
-| Application Development | React, Node.js |
-| Databases | PostgreSQL |
-| Version Control | Git, GitHub |
-
----
+| Containers and orchestration | Docker · Kubernetes |
+| CI/CD and automation | GitHub Actions · Linux · Bash |
+| Programming | Python · JavaScript · TypeScript |
+| Application development | React · Node.js |
+| Data and version control | PostgreSQL · Git · GitHub |
 
 ## 🚀 Featured Projects
 
-A selection of practical projects across cloud infrastructure, automation, containerisation and application development.
+Projects spanning cloud infrastructure, platform development, containerisation and orchestration. Repository visibility is identified beside each project.
 
-| Project | Technology | Overview |
+| Project | Technology | What it demonstrates |
 |---|---|---|
 ${projectRows}
 
----
-
-## 📊 GitHub Statistics
+## 📊 GitHub Snapshot
 
 <div align="center">
 
-| Metric | Value |
-|:---|:---:|
-| ⭐ Total Stars | **${stats.totalStars}** |
-| 📦 Public Repositories | **${stats.totalRepos}** |
-| 🧾 Commits | **${stats.totalCommits}** |
-| 🔀 Pull Requests | **${stats.totalPRs}** |
-| 🐞 Issues | **${stats.totalIssues}** |
+| ⭐ Stars | 📦 Repositories | 🧾 Commits* | 🔀 Pull requests* | 🐞 Issues* |
+|:---:|:---:|:---:|:---:|:---:|
+| **${stats.totalStars}** | **${stats.totalRepos}** | **${stats.totalCommits}** | **${stats.totalPRs}** | **${stats.totalIssues}** |
 
 </div>
 
----
+<sub>*Commit, pull request and issue totals are returned by GitHub's public search API and may not represent private activity.</sub>
 
 ## 💻 Most Used Languages
 
-| Language | Distribution | Share |
-|:---|:---|---:|
-${languageRows || '| Not available | N/A | 0.0% |'}
-
----
+| Language | Relative usage | Share |
+|---|---|---:|
+${languageRows}
 
 ## 🧰 Technology Stack
 
 <div align="center">
 
-  <img src="https://skillicons.dev/icons?i=${techIcons}&theme=dark" width="100%" alt="Cloud, DevOps and software technology stack" />
+<img src="https://skillicons.dev/icons?i=${encodeURIComponent(techIcons)}&theme=dark" alt="Technology stack: cloud, DevOps and software engineering" />
 
 </div>
-
----
-
-## 🏆 GitHub Achievements
-
-<div align="center">
-
-  <img src="https://github-profile-trophy.vercel.app/?username=${stats.username}&theme=onestar&row=1&column=6&margin-w=10&no-frame=true" width="100%" alt="GitHub achievements" />
-
-</div>
-
----
 
 ## 📈 Contribution Activity
 
 <div align="center">
 
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=${stats.username}&bg_color=0B0F10&color=${accent}&line=${accent}&point=FFFFFF&area=true&hide_border=true" width="100%" alt="GitHub contribution activity" />
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=${encodeURIComponent(stats.username)}&bg_color=0B0F10&color=${accent}&line=${accent}&point=FFFFFF&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph" />
 
 </div>
 
@@ -419,13 +452,15 @@ ${languageRows || '| Not available | N/A | 0.0% |'}
 
 ## 🤝 Let's Connect
 
-I'm interested in Cloud Engineering, DevOps automation, open-source collaboration and building reliable technology solutions.
+I'm interested in cloud engineering, DevOps automation, infrastructure reliability, open-source collaboration and building useful technology.
 
 <div align="center">
 
-  **BUILD · AUTOMATE · DEPLOY · IMPROVE**
+**BUILD · AUTOMATE · DEPLOY · IMPROVE**
 
-  <sub>Thanks for visiting my GitHub profile.</sub>
+[Visit my GitHub profile](${profileUrl}) · [Portfolio](https://kefas.live) · [Website](https://franciskefas.cv)
+
+<sub>Thanks for visiting.</sub>
 
 </div>
 `;
@@ -438,28 +473,26 @@ I'm interested in Cloud Engineering, DevOps automation, open-source collaboratio
 async function main() {
   try {
     console.log('Loading profile configuration...');
-
     const config = await loadConfig();
 
-    console.log('Fetching GitHub statistics...');
-
+    console.log('Fetching GitHub profile statistics...');
     const stats = await getStats(config);
 
-    console.log('Generating professional README...');
-
+    console.log('Rendering profile README...');
     const readme = renderReadme(config, stats);
 
     await fs.writeFile(readmePath, readme, 'utf8');
 
-    console.log('------------------------------------');
+    console.log('----------------------------------------');
     console.log('README.md generated successfully.');
     console.log(`GitHub user: ${stats.username}`);
     console.log(`Repositories: ${stats.totalRepos}`);
     console.log(`Total stars: ${stats.totalStars}`);
-    console.log('------------------------------------');
+    console.log(`Featured projects: ${getFeaturedProjects().length}`);
+    console.log('----------------------------------------');
   } catch (error) {
     console.error('README generation failed:', error.message);
-    process.exit(1);
+    process.exitCode = 1;
   }
 }
 
