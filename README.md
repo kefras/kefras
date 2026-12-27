@@ -2,7 +2,9 @@
 
 <div align="center">
 
-# Hi there, I&#39;m Kefas 👋 👋
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F10,50:123B50,100:38BDF8&height=230&section=header&text=Kefas%20Etiku%20Francis&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Cloud%20%26%20DevOps%20Engineering%20%7C%20Building%20Reliable%20Systems&descSize=13&descAlignY=58&animation=fadeIn" width="100%" alt="Kefas Etiku Francis profile banner" />
+
+# Hi there, I&#39;m Kefas 👋
 
 ### ☁️ Cloud &amp; DevOps Engineer | Computer Science Student
 
@@ -63,7 +65,7 @@ Projects spanning cloud infrastructure, platform development, containerisation a
 
 | ⭐ Stars | 📦 Repositories | 🧾 Commits* | 🔀 Pull requests* | 🐞 Issues* |
 |:---:|:---:|:---:|:---:|:---:|
-| **22** | **42** | **477** | **12** | **0** |
+| **22** | **42** | **478** | **12** | **0** |
 
 </div>
 
