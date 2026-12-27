@@ -37,7 +37,10 @@ function getHeaders(token, extra = {}) {
     ...extra
   };
 
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   return headers;
 }
 
@@ -77,11 +80,16 @@ async function paginate(endpoint, token) {
       token
     );
 
-    if (!Array.isArray(data) || data.length === 0) break;
+    if (!Array.isArray(data) || data.length === 0) {
+      break;
+    }
 
     results.push(...data);
 
-    if (data.length < 100) break;
+    if (data.length < 100) {
+      break;
+    }
+
     page += 1;
   }
 
@@ -97,7 +105,9 @@ async function mapWithConcurrency(items, concurrency, mapper) {
       const index = nextIndex;
       nextIndex += 1;
 
-      if (index >= items.length) return;
+      if (index >= items.length) {
+        return;
+      }
 
       results[index] = await mapper(items[index], index);
     }
@@ -166,7 +176,9 @@ async function getStats(config) {
       !languages ||
       typeof languages !== 'object' ||
       Array.isArray(languages)
-    ) continue;
+    ) {
+      continue;
+    }
 
     for (const [language, bytes] of Object.entries(languages)) {
       languageTotals[language] =
@@ -368,7 +380,9 @@ function renderReadme(config, stats) {
 
 <div align="center">
 
-# ${greeting} 👋
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0F10,50:123B50,100:${accent}&height=230&section=header&text=${encodeURIComponent(config.name)}&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Cloud%20%26%20DevOps%20Engineering%20%7C%20Building%20Reliable%20Systems&descSize=13&descAlignY=58&animation=fadeIn" width="100%" alt="${escapeHtml(config.name)} profile banner" />
+
+# ${greeting}
 
 ### ${role}
 
