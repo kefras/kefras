@@ -7,7 +7,6 @@
 
   <p>
     <a href="https://kefas.live" target="_blank"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=google-chrome&logoColor=00eaff" /></a>
-    <a href="https://franciskefas.cv" target="_blank"><img alt="Website" src="https://img.shields.io/badge/Website-0d1117?style=for-the-badge&logo=globe&logoColor=00eaff" /></a>
     <a href="https://www.linkedin.com/in/kefas/" target="_blank"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=00eaff" /></a>
     <a href="https://www.behance.net/kefas1" target="_blank"><img alt="Behance" src="https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=00eaff" /></a>
     <a href="https://x.com/Kefras1" target="_blank"><img alt="X" src="https://img.shields.io/badge/X-111111?style=for-the-badge&logo=x&logoColor=00eaff" /></a>
