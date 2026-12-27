@@ -290,9 +290,9 @@ ${languageRows || '| N/A | ░░░░░░░░░░░░░░░░░�
 
 ## ⚙️ Customization
 
-- Update profile content, tech stack, badges, and social links in `profile.config.json`.
-- Regenerate locally with `node scripts/generate-readme.js`.
-- Workflow `.github/workflows/update-profile-readme.yml` updates this README daily and on push to `main`/`master`.
+- Update profile content, tech stack, badges, and social links in profile.config.json
+- Regenerate locally with node scripts/generate-readme.js
+- Workflow .github/workflows/update-profile-readme.yml updates this README daily and on push to main/master
 
 ---
 
