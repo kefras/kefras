@@ -1,15 +1,14 @@
-
 {
   "name": "Kefas Etiku Francis",
   "username": "kefras",
   "role": "☁️ Cloud & DevOps Engineer | Computer Science Student",
   "greeting": "Hi there, I'm Kefas 👋",
-  "bio": "I build and automate reliable cloud infrastructure and modern applications. My interests include cloud architecture, Infrastructure as Code, container orchestration, CI/CD, and making software delivery more secure and repeatable.",
+  "bio": "I build secure, scalable cloud infrastructure and modern web experiences. I enjoy turning ideas into reliable systems with strong automation and observability.",
   "about": {
-    "location": "Abuja, Nigeria 🇳🇬",
+    "location": "Nigeria",
     "education": "BSc Computer Science @ Miva Open University (Class of 2027)",
-    "currently": "Building cloud and DevOps projects with AWS, Docker, Linux, and GitHub Actions",
-    "learning": "Kubernetes, Terraform, cloud security, and infrastructure automation"
+    "currently": "Preparing for AWS Cloud Practitioner and building S3 automation projects",
+    "learning": "Advanced Kubernetes, Terraform, and cloud security"
   },
   "socialLinks": [
     {
@@ -19,32 +18,14 @@
       "color": "0d1117"
     },
     {
-      "label": "Website",
-      "url": "https://franciskefas.cv",
-      "icon": "globe",
-      "color": "0d1117"
-    },
-    {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/kefas/",
       "icon": "linkedin",
-      "color": "0A66C2"
-    },
-    {
-      "label": "Behance",
-      "url": "https://www.behance.net/kefas1",
-      "icon": "behance",
-      "color": "1769FF"
-    },
-    {
-      "label": "X",
-      "url": "https://x.com/Kefras1",
-      "icon": "x",
-      "color": "111111"
+      "color": "0077B5"
     },
     {
       "label": "Email",
-      "url": "mailto:francis.kefas@miva.edu.ng",
+      "url": "mailto:kefasetikufrancis@gmail.com",
       "icon": "gmail",
       "color": "D14836"
     }
@@ -52,31 +33,31 @@
   "customBadges": [
     {
       "label": "Profile Views",
-      "url": "https://komarev.com/ghpvc/?username=kefras&color=38BDF8&style=for-the-badge"
+      "url": "https://komarev.com/ghpvc/?username=kefras&color=00eaff&style=for-the-badge"
     }
   ],
   "techStack": [
     "aws",
     "gcp",
-    "linux",
-    "docker",
     "kubernetes",
-    "terraform",
-    "githubactions",
-    "git",
+    "docker",
+    "linux",
     "python",
+    "java",
+    "html",
+    "css",
     "js",
-    "react",
-    "postgres",
-    "nginx",
-    "vscode"
+    "github",
+    "vscode",
+    "terraform",
+    "postgres"
   ],
   "theme": {
     "cardBg": "0d1117",
-    "accent": "38BDF8",
-    "text": "E6EDF3",
-    "muted": "8B949E",
-    "statsTheme": "github_dark"
+    "accent": "00eaff",
+    "text": "c9d1d9",
+    "muted": "8b949e",
+    "statsTheme": "tokyonight"
   },
   "settings": {
     "topLanguagesCount": 8,
