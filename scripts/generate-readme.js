@@ -71,11 +71,9 @@ async function paginate(endpoint, token) {
 
     all.push(...data);
 
-    if (data.length < 100) {
-      break;
-    }
+    if (data.length < 100) break;
 
-    page += 1;
+    page++;
   }
 
   return all;
@@ -109,7 +107,7 @@ async function getStats(config) {
   ]);
 
   const ownedRepos = repos.filter(
-    (repo) => !excludeForks || !repo.fork
+    repo => !excludeForks || !repo.fork
   );
 
   const totalStars = ownedRepos.reduce(
@@ -120,16 +118,14 @@ async function getStats(config) {
   const languageTotals = {};
 
   for (const repo of ownedRepos) {
-    const languageStats = await safeRequestJson(
+    const languages = await safeRequestJson(
       repo.languages_url,
       token
     );
 
-    if (!languageStats || typeof languageStats !== 'object') {
-      continue;
-    }
+    if (!languages || typeof languages !== 'object') continue;
 
-    for (const [language, bytes] of Object.entries(languageStats)) {
+    for (const [language, bytes] of Object.entries(languages)) {
       languageTotals[language] =
         (languageTotals[language] || 0) + bytes;
     }
@@ -144,9 +140,9 @@ async function getStats(config) {
     .map(([name, bytes]) => ({
       name,
       bytes,
-      percent: totalLanguageBytes === 0
-        ? 0
-        : (bytes / totalLanguageBytes) * 100
+      percent: totalLanguageBytes
+        ? (bytes / totalLanguageBytes) * 100
+        : 0
     }));
 
   return {
@@ -162,7 +158,6 @@ async function getStats(config) {
 
 function progressBar(percent) {
   const width = 20;
-
   const filled = Math.max(
     0,
     Math.min(width, Math.round((percent / 100) * width))
@@ -172,7 +167,7 @@ function progressBar(percent) {
 }
 
 function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
@@ -191,22 +186,21 @@ function socialBadge(link) {
 function renderReadme(config, stats) {
   const theme = config.theme || {};
   const accent = theme.accent || '38BDF8';
-  const statsTheme = theme.statsTheme || 'github_dark';
 
   const social = (config.socialLinks || [])
     .map(socialBadge)
     .join(' · ');
 
   const customBadges = (config.customBadges || [])
-    .map((badge) => {
-      return `<img alt="${escapeHtml(badge.label)}" src="${escapeHtml(badge.url)}" />`;
-    })
-    .join('\n    ');
+    .map(badge =>
+      `<img alt="${escapeHtml(badge.label)}" src="${escapeHtml(badge.url)}" />`
+    )
+    .join('\n');
 
   const languageRows = stats.topLanguages
-    .map((lang) => {
-      return `| ${escapeHtml(lang.name)} | ${progressBar(lang.percent)} | ${lang.percent.toFixed(1)}% |`;
-    })
+    .map(lang =>
+      `| ${escapeHtml(lang.name)} | ${progressBar(lang.percent)} | ${lang.percent.toFixed(1)}% |`
+    )
     .join('\n');
 
   const techIcons = (config.techStack || []).join(',');
@@ -225,13 +219,9 @@ function renderReadme(config, stats) {
     <strong>Building secure, scalable cloud infrastructure and modern software delivery systems.</strong>
   </p>
 
-  <p>
-    ${social}
-  </p>
+  <p>${social}</p>
 
-  <p>
-    ${customBadges}
-  </p>
+  <p>${customBadges}</p>
 
 </div>
 
@@ -269,17 +259,13 @@ ${escapeHtml(config.bio)}
 
 <div align="center">
 
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=${stats.username}&show_icons=true&theme=${statsTheme}&hide_border=true&count_private=true&include_all_commits=true&bg_color=0d1117&title_color=${accent}&icon_color=${accent}&text_color=${theme.text || 'E6EDF3'}" alt="GitHub statistics" />
-
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=${stats.username}&layout=compact&theme=${statsTheme}&hide_border=true&bg_color=0d1117&title_color=${accent}&text_color=${theme.text || 'E6EDF3'}" alt="Most used programming languages" />
-
-</div>
-
-<div align="center">
-
-| ⭐ Total Stars | 🧾 Commits | 🔀 Pull Requests | 🐞 Issues | 📦 Repositories |
-|---|---|---|---|---|
-| ${stats.totalStars} | ${stats.totalCommits} | ${stats.totalPRs} | ${stats.totalIssues} | ${stats.totalRepos} |
+| Metric | Value |
+|:---|:---:|
+| ⭐ Total Stars | **${stats.totalStars}** |
+| 📦 Public Repositories | **${stats.totalRepos}** |
+| 🧾 Commits | **${stats.totalCommits}** |
+| 🔀 Pull Requests | **${stats.totalPRs}** |
+| 🐞 Issues | **${stats.totalIssues}** |
 
 </div>
 
@@ -288,8 +274,6 @@ ${escapeHtml(config.bio)}
 ## 💻 Most Used Languages
 
 | Language | Usage | Share |
-|---|---|---|
-| Language | Distribution | Percentage |
 |---|---|---|
 ${languageRows || '| Not available | N/A | 0.0% |'}
 
@@ -325,18 +309,6 @@ ${languageRows || '| Not available | N/A | 0.0% |'}
 
 ---
 
-## 🤝 Let's Connect
-
-I'm interested in Cloud Engineering, DevOps, open-source collaboration, and opportunities to build reliable technology solutions.
-
-<div align="center">
-
-  ${social}
-
-</div>
-
----
-
 <div align="center">
 
   **Building. Learning. Automating. Improving.**
@@ -364,4 +336,3 @@ async function main() {
 }
 
 main();
-
