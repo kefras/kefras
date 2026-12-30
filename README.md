@@ -52,10 +52,10 @@ I build and automate reliable cloud infrastructure and modern applications. My i
 <table>
   <tr>
     <td>⭐ <b>Total Stars</b><br/>22</td>
-    <td>🧾 <b>Total Commits</b><br/>484</td>
+    <td>🧾 <b>Total Commits</b><br/>517</td>
     <td>🔀 <b>Total PRs</b><br/>12</td>
     <td>🐞 <b>Total Issues</b><br/>0</td>
-    <td>📦 <b>Public Repos</b><br/>42</td>
+    <td>📦 <b>Public Repos</b><br/>43</td>
   </tr>
 </table>
 
@@ -65,14 +65,14 @@ I build and automate reliable cloud infrastructure and modern applications. My i
 
 | Language | Usage | Share |
 |---|---|---|
-| Jupyter Notebook | █████░░░░░░░░░░░░░░░ | 26.4% |
-| HTML | █████░░░░░░░░░░░░░░░ | 23.6% |
-| TypeScript | ███░░░░░░░░░░░░░░░░░ | 16.6% |
-| JavaScript | ██░░░░░░░░░░░░░░░░░░ | 12.3% |
-| CSS | ██░░░░░░░░░░░░░░░░░░ | 10.2% |
-| Python | ██░░░░░░░░░░░░░░░░░░ | 7.9% |
-| HCL | ░░░░░░░░░░░░░░░░░░░░ | 1.8% |
-| Shell | ░░░░░░░░░░░░░░░░░░░░ | 0.7% |
+| Jupyter Notebook | █████░░░░░░░░░░░░░░░ | 22.8% |
+| JavaScript | ████░░░░░░░░░░░░░░░░ | 22.4% |
+| HTML | ████░░░░░░░░░░░░░░░░ | 20.4% |
+| TypeScript | ███░░░░░░░░░░░░░░░░░ | 14.3% |
+| CSS | ██░░░░░░░░░░░░░░░░░░ | 10.8% |
+| Python | █░░░░░░░░░░░░░░░░░░░ | 6.8% |
+| HCL | ░░░░░░░░░░░░░░░░░░░░ | 1.5% |
+| Shell | ░░░░░░░░░░░░░░░░░░░░ | 0.6% |
 
 ---
 
